@@ -1,0 +1,169 @@
+@enable-color: #67c23a;
+@error-color: #f56c6c;
+@disable-color: #c0c4cc;
+@processing-color: #409eff;
+@idle-color: #e6a23c;
+@theme-color: #409eff;
+// 设备状态颜色
+@device-status-enabled: #67c23a; // 启用
+@device-status-fault: #f56c6c; // 故障
+@device-status-disabled: #909399; // 停用
+// 使用状态颜色
+@use-status-idle: #e6a23c; // 空闲
+@use-status-using: #409eff; // 使用
+@use-status-stopped: #f56c6c; // 停止
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+    overflow-x: hidden;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+ul,
+li {
+    list-style: none;
+}
+
+.common-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid @disable-color;
+    padding: 16px;
+    height: 100%;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+}
+
+.scroll-x {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.num-bold {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin: 8px 0;
+}
+
+.sub-title {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.core-prop {
+    font-weight: 700;
+    color: #333;
+}
+
+.home-top {
+    height: 15vh;
+}
+
+.home-core {
+    height: 30vh;
+    padding: 8px 0;
+}
+
+.home-assist {
+    height: 15vh;
+    padding: 8px 0;
+}
+
+.home-graph {
+    height: 40vh;
+}
+
+
+// 统计卡片样式
+.device-stat-card {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    .stat-item {
+        flex: 1;
+        background: #fff;
+        padding: 16px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+
+            &.total {
+                color: #303133;
+            }
+
+            &.using {
+                color: @device-status-enabled;
+            }
+
+            &.fault {
+                color: @device-status-fault;
+            }
+
+            &.disabled {
+                color: @device-status-disabled;
+            }
+        }
+
+        .stat-label {
+            font-size: 20px;
+            color: #606266;
+        }
+    }
+}
+
+// 设备状态标签
+.el-tag.status-tag {
+    color: #fff !important;
+
+    &.enabled {
+        background: @device-status-enabled;
+    }
+
+    &.fault {
+        background: @device-status-fault;
+    }
+
+    &.disabled {
+        background: @device-status-disabled;
+    }
+}
+.use-tag {
+    &.idle {
+        background: @use-status-idle;
+    }
+
+    &.using {
+        background: @use-status-using;
+    }
+
+    &.stopped {
+        background: @use-status-stopped;
+    }
+}
